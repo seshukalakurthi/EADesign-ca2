@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: ca1
+  labels:
+    app: gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          image: gateway:1.0.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: http-gateway
+              containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: CHECKOUT_URL
+              value: "http://checkout-svc/checkout"
+            - name: BACKEND_TIMEOUT_MS
+              value: "60000"
+            - name: ARCH_LABEL
+              value: "nanoservices-kubernetes-keda"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http-gateway
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http-gateway
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway-svc
+  namespace: ca1
+spec:
+  selector:
+    app: gateway
+  ports:
+    - port: 80
+      targetPort: http-gateway

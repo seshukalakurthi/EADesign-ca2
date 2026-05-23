@@ -1,0 +1,19 @@
+apiVersion: http.keda.sh/v1alpha1
+kind: HTTPScaledObject
+metadata:
+  name: checkout-httpso
+  namespace: ca1
+spec:
+  pathPrefixes:
+    - /checkout
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: checkout
+    service: checkout-svc
+    port: 80
+  replicas:
+    min: 1
+    max: 5
+  scaledownPeriod: 30
+  targetPendingRequests: 10
