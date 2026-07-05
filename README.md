@@ -1,4 +1,6 @@
-# EA Design CA2
+# Nanoservices Checkout System in K3s
+
+Enterprise Architecture Design CA2
 
 Kubernetes-based nanoservices e-commerce platform with security hardening, observability, and operational troubleshooting enhancements implemented for CA2.
 
