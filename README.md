@@ -1,4 +1,4 @@
-# Enterprise Architecture Design CA2
+# EA Design CA2
 
 Kubernetes-based nanoservices e-commerce platform with security hardening, observability, and operational troubleshooting enhancements implemented for CA2.
 
