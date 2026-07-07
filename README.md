@@ -6,7 +6,7 @@ Kubernetes-based nanoservices e-commerce platform with security hardening, obser
 
 ## Project Overview
 
-This project extends the CA1 nanoservices platform by improving:
+This project extends the previous nanoservices platform by improving:
 
 - Kubernetes security posture
 - Service-to-service traffic control
